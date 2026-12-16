@@ -1,0 +1,17 @@
+<?php
+declare(strict_types=1);
+require_once __DIR__ . '/../app/bootstrap.php';
+$species = (string)($_GET['species'] ?? ''); $gender = (string)($_GET['gender'] ?? ''); $city = trim((string)($_GET['city'] ?? '')); $minAge = filter_input(INPUT_GET,'min_age',FILTER_VALIDATE_INT); $maxAge = filter_input(INPUT_GET,'max_age',FILTER_VALIDATE_INT);
+$where = ["l.status='published'"]; $params=[];
+if (in_array($species,['cat','dog'],true)) {$where[]='l.species=?';$params[]=$species;}
+if (in_array($gender,['female','male','unknown'],true)) {$where[]='l.gender=?';$params[]=$gender;}
+if ($city!=='') {$where[]='l.city LIKE ?';$params[]='%'.$city.'%';}
+if ($minAge!==false && $minAge!==null && $minAge>=0) {$where[]='l.age_months>=?';$params[]=$minAge;}
+if ($maxAge!==false && $maxAge!==null && $maxAge>=0) {$where[]='l.age_months<=?';$params[]=$maxAge;}
+$sql="SELECT l.id,l.name,l.species,l.age_months,l.gender,l.city,li.file_path FROM listings l LEFT JOIN listing_images li ON li.listing_id=l.id AND li.is_cover=1 WHERE ".implode(' AND ',$where).' ORDER BY l.published_at DESC LIMIT 60';
+$stmt=db()->prepare($sql);$stmt->execute($params);$listings=$stmt->fetchAll();
+$title='Sahiplen | PAWPAW'; require __DIR__ . '/../app/views/header.php';
+?>
+<main class="wrap page-content"><div class="page-title"><span class="eyebrow">Sevgi dolu yuva arayanlar</span><h1>Sahiplen</h1><p>Kedi ve köpek dostlarımızın ilanlarını incele; her dostun bilgilerine ve sağlık notlarına göz at.</p></div><form class="filter-bar" method="get"><label>Tür<select name="species"><option value="">Tümü</option><option value="cat" <?= $species==='cat'?'selected':'' ?>>Kedi</option><option value="dog" <?= $species==='dog'?'selected':'' ?>>Köpek</option></select></label><label>Şehir<input name="city" value="<?=e($city)?>" maxlength="80" placeholder="Örn. İstanbul"></label><label>Cinsiyet<select name="gender"><option value="">Tümü</option><option value="female" <?= $gender==='female'?'selected':'' ?>>Dişi</option><option value="male" <?= $gender==='male'?'selected':'' ?>>Erkek</option><option value="unknown" <?= $gender==='unknown'?'selected':'' ?>>Bilinmiyor</option></select></label><label>En az yaş (ay)<input type="number" min="0" name="min_age" value="<?= $minAge===false?'':e((string)$minAge) ?>"></label><label>En çok yaş (ay)<input type="number" min="0" name="max_age" value="<?= $maxAge===false?'':e((string)$maxAge) ?>"></label><button class="button button-primary" type="submit">Filtrele</button></form>
+<?php if($listings):?><div class="listing-grid listing-grid-page"><?php foreach($listings as $pet):?><article class="listing-card"><a class="listing-image" href="<?=e(url('ilan.php?id='.(int)$pet['id']))?>"><?php if($pet['file_path']):?><img src="<?=e(url($pet['file_path']))?>" alt="<?=e($pet['name'])?>"><?php else:?><span class="placeholder-pet" aria-hidden="true"><?=$pet['species']==='cat'?'🐈':'🐕'?></span><?php endif;?><span class="badge"><?=$pet['species']==='cat'?'Kedi':'Köpek'?></span></a><div class="listing-info"><div><h3><?=e($pet['name'])?></h3><span><?=e(age_label((int)$pet['age_months']))?> · <?=e($pet['city'])?></span></div><a class="round-arrow" href="<?=e(url('ilan.php?id='.(int)$pet['id']))?>" aria-label="İlanı aç">↗</a></div></article><?php endforeach;?></div><?php else:?><div class="empty-state"><span>🐾</span><p>Bu filtrelerle eşleşen bir ilan bulunamadı.</p><a href="<?=e(url('ilanlar.php'))?>">Filtreleri temizle</a></div><?php endif;?></main>
+<?php require __DIR__ . '/../app/views/footer.php'; ?>

@@ -1,0 +1,7 @@
+<?php
+declare(strict_types=1);
+require_once __DIR__ . '/../app/bootstrap.php';
+$title='Sahiplendir | PAWPAW';require __DIR__.'/../app/views/header.php';
+?>
+<main class="wrap page-content"><section class="page-title"><span class="eyebrow">Sevgiyle yeni bir yuva bul</span><h1>Bir canın yuva bulmasına yardım et.</h1><p>PAWPAW’da kedi ve köpek ilanı vermek ücretsizdir. İlanın yayınlanmadan önce ekibimizce incelenir. Başvurular ve ilk iletişim site içinde gerçekleşir.</p></section><section class="how sahiplendir-steps"><article><b>01</b><h3>İlan bilgilerini hazırla</h3><p>Hayvanın yaşı, cinsiyeti, şehri, sağlık bilgileri ve karakterini açıkça paylaş.</p></article><article><b>02</b><h3>Ücretsiz ilan oluştur</h3><p>Fotoğraf ekleyebilir, ilanını hesabından düzenleyebilir veya kaldırabilirsin.</p></article><article><b>03</b><h3>Başvuruları değerlendir</h3><p>İlan onaylandıktan sonra gelen başvuruları hesabındaki mesajlar bölümünden yanıtla.</p></article></section><div class="sahiplendir-cta"><?php if(current_user()):?><a class="button button-primary" href="<?=e(url('ilan-olustur.php'))?>">İlan oluştur →</a><a class="text-link" href="<?=e(url('hesabim.php'))?>">İlanlarımı yönet</a><?php else:?><a class="button button-primary" href="<?=e(url('giris.php'))?>">Giriş yapıp ilan oluştur →</a><a class="text-link" href="<?=e(url('kayit.php'))?>">Henüz hesabın yok mu? Kayıt ol</a><?php endif;?></div></main>
+<?php require __DIR__.'/../app/views/footer.php';?>

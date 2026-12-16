@@ -1,0 +1,6 @@
+<?php
+declare(strict_types=1);
+require_once __DIR__.'/../app/bootstrap.php';$title='Hakkımızda | PAWPAW';require __DIR__.'/../app/views/header.php';
+?>
+<main class="wrap page-content"><section class="about-hero"><span class="eyebrow">PAWPAW’ın hikâyesi</span><h1>Her can, sevgi dolu bir yuvayı hak eder.</h1><p>PAWPAW; evcil hayvanlarına güvenli bir yuva arayanlarla, hayatını bir dostla paylaşmak isteyenleri ücretsiz ve özenli bir sahiplendirme sürecinde buluşturur.</p></section><section class="about-values"><article><span>♡</span><h2>Ücretsiz sahiplendirme</h2><p>PAWPAW’da hayvan satışı yapılmaz. İlan ve başvuru süreçlerinde ücret talep edilmez.</p></article><article><span>✦</span><h2>Özenli ilanlar</h2><p>Yeni ilanlar yayınlanmadan önce yönetici incelemesinden geçer. Hayvanın yaşı, sağlık bilgisi ve ihtiyaçları açıkça paylaşılır.</p></article><article><span>⌂</span><h2>Güvenli tanışma</h2><p>İlk iletişim başvuru ve site içi mesajlaşma üzerinden yürür. İlan sahibi ve sahiplenmek isteyen kişi birlikte karar verir.</p></article></section><p class="about-contact">Sorun veya önerin mi var? <a href="<?=e(url('iletisim.php'))?>">Bizimle iletişime geç.</a></p></main>
+<?php require __DIR__.'/../app/views/footer.php';?>
